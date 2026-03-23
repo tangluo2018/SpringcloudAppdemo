@@ -1,10 +1,15 @@
 package com.example.orderservice.controller;
 
+import com.example.orderservice.services.OrderService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping(value = "/order")
 public class OrderController {
+
+    @Autowired
+    private OrderService orderService;
 
     @GetMapping(value = "test")
     public String test() {
@@ -16,4 +21,8 @@ public class OrderController {
         return "Hello Nacos Discovery " + string;
     }
 
+    @GetMapping(value = "/getconfiginfo")
+    private String getConfigInfo(){
+        return orderService.getConfigInfo();
+    }
 }
