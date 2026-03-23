@@ -1,0 +1,86 @@
+#networks:
+#  net:
+#    name: test
+
+services:
+  nacos:
+    image: nacos/nacos-server:v3.0.0
+    container_name: nacos
+    ports:
+      # Nacos 控制台端口 (浏览器访问)
+      - "8080:8080"
+      # Nacos 服务发现/配置中心端口
+      - "8848:8848"
+      # Nacos 2.x gRPC 客户端通信端口 (必须)
+      - "9848:9848"
+      # Nacos 2.x gRPC 服务端同步端口 (可选)
+      - "9849:9849"
+    environment:
+      - NACOS_AUTH_TOKEN=VGhpc0lzTXlDdXN0b21TZWNyZXRLZXkwMTIzNDU2Nzg=
+      - MODE=standalone
+      - NACOS_AUTH_IDENTITY_KEY=serverIdentity
+      - NACOS_AUTH_IDENTITY_VALUE=security
+#      - NACOS_USER=nacos
+#      - NACOS_PASSWORD=nacos
+    volumes:
+      # 日志目录挂载
+      - ./nacos-standalone-derby/logs:/home/nacos/logs
+    restart: always
+    healthcheck:
+        test: [ "CMD", "curl", "-f", "http://localhost:8080/" ]
+        interval: 30s
+        timeout: 10s
+        retries: 5
+        start_period: 90s
+    networks:
+        - nacos-network
+
+networks:
+  nacos-network:
+    driver: bridge
+
+#  java:
+#    #platform: linux/x86_64
+#    build:
+#      context: .
+#      dockerfile: Dockerfile
+#    image: appdemo
+#    ports:
+#      - "8080:8080"
+#    environment:
+#      - DB_HOST=mysql
+#    depends_on:
+#      mysql:
+#        condition: service_healthy
+#    networks:
+#      - net
+#
+#  mysql:
+#    #platform: linux/x86_64
+#    image: mysql:8.0
+#    #container_name: mysql8
+#    ports:
+#      - "3306:3306"
+#    environment:
+#      MYSQL_ROOT_PASSWORD: root
+#      MYSQL_DATABASE: demo_db
+#    command: [
+#      #'--default-authentication-plugin=mysql_native_password',
+#      '--lower-case-table-names=1'
+#    ]
+#    volumes:
+#      - mysql_data:/var/lib/mysql
+#    #volumes:
+#    #  - /home/huangmh/Projects/SpringbootAppDemo/mysql_data:/var/lib/mysql
+#    restart: always
+#    healthcheck:
+#      test: [ "CMD", "mysql", "-h", "localhost", "-P", "3306", "-u", "root", "--password=root", "-e", "select 1", "demo_db" ]
+#      interval: 1s
+#      timeout: 3s
+#      retries: 30
+#    networks:
+#      - net
+
+#volumes:
+#  mysql_data:
+#    name: demo_db
