@@ -1,0 +1,121 @@
+server:
+  port: 9999
+
+spring:
+  application:
+    name: gateway-service
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+        #namespace: public
+        #group: DEFAULT_GROUP
+      config:
+        import-check:
+          enabled: false
+
+    gateway:
+      server:
+        webmvc: # MVC ???? webmvc ??
+#          route-locator: # ???????
+#            enabled: true
+          # ?????
+          form-filter:
+            enabled: true
+          # ????
+          routes:
+            # ?? 1: ????
+            - id: order-service
+              uri: lb://order-service  # lb ?????? + ???
+              predicates: #??
+                - Path=/order/**
+#              filters:
+#                - StripPrefix=1  # ?????? /api
+#                - name: CircuitBreaker
+#                  args:
+#                    name: userCircuitBreaker
+#                    fallbackUri: forward:/fallback/user
+
+            # ?? 2: ????
+            - id: marketing-service
+              uri: lb://marketing-service
+              predicates:
+                - Path=/marketing/**
+#              filters:
+#                - StripPrefix=1
+#                - name: RequestRateLimiter
+#                  args:
+#                    redis-rate-limiter.replenishRate: 10
+#                    redis-rate-limiter.burstCapacity: 20
+
+            # ?? 3: ???? (??)
+#            - id: external-service
+#              uri: https://api.example.com
+#              predicates:
+#                - Path=/external/**
+#              filters:
+#                - StripPrefix=1
+#                - name: AddRequestHeader
+#                  args:
+#                    name: Authorization
+#                    value: Bearer ${EXTERNAL_API_TOKEN}
+
+#          # ?????? (?????????)
+#          discovery:
+#            locator:
+#              enabled: true  # ????????
+#              lower-case-service-id: true  # ??????
+
+          # ????
+#          globalcors:
+#            cors-configurations:
+#              '[/**]':
+#                allowedOrigins: "*"
+#                allowedMethods:
+#                  - GET
+#                  - POST
+#                  - PUT
+#                  - DELETE
+#                allowedHeaders: "*"
+
+          # ????
+#          healthcheck:
+#            enabled: true
+#            path: /health
+  # ========== Redis ?? (????) ==========
+#    data:
+#      redis:
+#        host: localhost
+#        port: 6379
+#        password:
+#        database: 0
+
+  # ========== ???? ==========
+#  logging:
+#    level:
+#      org.springframework.cloud.gateway: DEBUG
+#      org.springframework.web: INFO
+
+  # ========== Actuator ?? ==========
+#  management:
+#    endpoints:
+#      web:
+#        exposure:
+#          include: health,info,gateway,routes
+#    endpoint:
+#      health:
+#        show-details: always
+#      gateway:
+#        enabled: true
+#  application:
+#    name: gateway-service
+
+
+
+
+
+#spring.cloud.nacos.discovery.server-addr=localhost:8848
+#spring.cloud.nacos.config.file-extension=yml
+#spring.cloud.nacos.config.server-addr=localhost:8848
+#spring.config.import=nacos:gateway-service-dev.yml
+#spring.cloud.nacos.config.import-check.enabled=false
