@@ -1,8 +1,16 @@
-#networks:
-#  net:
-#    name: test
-
 services:
+  redis:
+    image: redis
+    container_name: redis
+    ports:
+      - "6379:6379"
+    #    restart: unless-stopped  #开机自动起来
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+  #   networks:
+  #     - net
+
   nacos:
     image: nacos/nacos-server:v3.0.0
     container_name: nacos
@@ -20,12 +28,16 @@ services:
       - MODE=standalone
       - NACOS_AUTH_IDENTITY_KEY=serverIdentity
       - NACOS_AUTH_IDENTITY_VALUE=security
-#      - NACOS_USER=nacos
-#      - NACOS_PASSWORD=nacos
+      - NACOS_USER=nacos
+      - NACOS_PASSWORD=nacos
     volumes:
+      # 数据挂载（dev测试）
+#      - ./nacos-data:/home/nacos/data  #挂载到本地
+      - nacos-data:/home/nacos/data
       # 日志目录挂载
       - ./nacos-standalone-derby/logs:/home/nacos/logs
-    restart: always
+#      - derby_db:/home/nacos/data/derby-data
+#    restart: always
     healthcheck:
         test: [ "CMD", "curl", "-f", "http://localhost:8080/" ]
         interval: 30s
@@ -34,6 +46,13 @@ services:
         start_period: 90s
     networks:
         - nacos-network
+
+volumes:
+  nacos-data:
+    name: nacos_data
+  redis_data:
+    name: demo_redis_data
+
 
 networks:
   nacos-network:
