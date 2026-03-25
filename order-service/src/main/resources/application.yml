@@ -1,8 +1,8 @@
 #spring.application.name=order-service
 
 # use nacos config
-#server:
-#  port: 9080
+server:
+  port: 9080
 
 spring:
   application:
