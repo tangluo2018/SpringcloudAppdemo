@@ -10,6 +10,10 @@ spring:
   config:
     import: nacos:gateway-service-dev.yml
   cloud:
+    sentinel:
+      transport:
+        dashboard: localhost:9090
+        port: 8719
     nacos:
       discovery:
         server-addr: localhost:8848
