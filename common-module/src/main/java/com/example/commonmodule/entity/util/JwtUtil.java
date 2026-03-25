@@ -12,12 +12,14 @@ public class JwtUtil {
 
     private final static String USERNAME = "admin";
 
+    //这个KEY很重要,签名的核心,其实不能这么明文写在这里!
     private final static String KEY = "token_key";
 
     public final static int TOKEN_TIME_OUT = 60 * 60;
 
     public static String createToken(String userId){
 
+        //生成Header.Payload.Signature格式的token
         JWTCreator.Builder jwtBuilder = JWT.create();
         Map<String, Object> headers = new HashMap<>();
         headers.put("typ", "jwt");
