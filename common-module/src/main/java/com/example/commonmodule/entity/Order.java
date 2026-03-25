@@ -6,6 +6,10 @@ public class Order {
 
     private String orderName;
 
+    public Order() {}
+
+    public Order(String orderId, String orderName){}
+
     public String getOrderId() {
         return orderId;
     }

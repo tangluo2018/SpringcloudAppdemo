@@ -3,8 +3,8 @@ package com.example.orderservice.controller;
 import com.example.commonmodule.entity.Order;
 import com.example.orderservice.feignclient.MarketingFeignClient;
 import com.example.orderservice.services.OrderService;
-import jakarta.annotation.Resource;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -37,7 +37,18 @@ public class OrderController {
         Order order = new Order();
         order.setOrderId("order001");
         order.setOrderName("一个名牌包包");
+        orderService.orderCreate(order);
         //创建订单的时候调佣优惠券服务
         return marketingFeignClient.useCoupon(order);
     }
+
+    @PostMapping(value = "/createtest")
+    private ResponseEntity<String> createOderTest(){
+        Order order = new Order();
+        order.setOrderId("order_test");
+        order.setOrderName("order_test");
+        orderService.orderCreate(order);
+        return ResponseEntity.ok("{ordername: order_test}");
+    }
+
 }
