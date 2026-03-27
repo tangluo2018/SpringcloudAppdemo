@@ -4,6 +4,9 @@
 server:
   port: 9080
 
+config:
+  info: "This is a config test"
+
 spring:
   application:
     name: order-service
@@ -14,5 +17,19 @@ spring:
       discovery:
         server-addr: localhost:8848
       config:
+        import-check:
+          enabled: false
         server-addr: localhost:8848
         file-extension: yml
+
+    stream:
+      bindings:
+        orderConsumer-in-0:         # 输入通道名称，对应函数 Bean 名称 + "-in-0"
+          destination: order-topic   # 监听的 topic
+          group: order-group         # 消费者组，确保负载均衡
+          content-type: application/json
+      kafka:
+        binder:
+          brokers: localhost:9092
+      function:
+        autodetect: true

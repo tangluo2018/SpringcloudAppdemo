@@ -1,0 +1,26 @@
+#spring.application.name=user-service
+server:
+  port: 9083
+
+#spring.data.redis.database=0
+#spring.data.redis.host=localhost
+#spring.data.redis.port=6379
+#
+#spring.cloud.nacos.config.import-check.enabled=false
+#spring.cloud.nacos.config.server-addr=
+spring:
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+      config:
+        import-check:
+          enabled: false
+    stream:
+      bindings:
+        order-out-0:                          # ???????? StreamBridge ?????????
+          destination: order-topic            # Kafka topic ??
+          content-type: application/json
+      kafka:
+        binder:
+          brokers: localhost:9092            # Kafka ?????

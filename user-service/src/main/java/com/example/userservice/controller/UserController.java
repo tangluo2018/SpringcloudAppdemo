@@ -1,7 +1,10 @@
 package com.example.userservice.controller;
 
+import com.example.commonmodule.entity.Order;
+import com.example.commonmodule.entity.User;
 import com.example.userservice.service.LoginService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cloud.stream.function.StreamBridge;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.ui.Model;
 
@@ -11,6 +14,9 @@ public class UserController {
 
     @Autowired
     private LoginService loginService;
+
+    @Autowired
+    private StreamBridge streamBridge;
 
     @GetMapping(value = "/test")
     public String test(){
@@ -33,5 +39,24 @@ public class UserController {
         loginService.saveToken(username, token);
 
         return token;
+    }
+
+    /**
+     * @param order
+     * @return
+     * 测试: curl -X POST http://localhost:9083/user/event \
+     *      -H "Content-Type: application/json" \
+     *      -d '{"orderId":"123","productName":"Laptop"}'
+     */
+    @PostMapping(value = "event")
+    public String Event(@RequestBody Order order){
+        System.out.println("Received order:" + order.getOrderName());
+        // 发送消息到 Kafka（bindingName 与配置文件中的 output 一致）
+        boolean send = streamBridge.send("order-out-0", order);
+        if (send) {
+            return "User sent: " + order.getOrderId();
+        }else {
+            return "Failed to send order";
+        }
     }
 }
