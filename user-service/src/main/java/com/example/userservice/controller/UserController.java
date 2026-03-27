@@ -5,6 +5,7 @@ import com.example.commonmodule.entity.User;
 import com.example.userservice.service.LoginService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cloud.stream.function.StreamBridge;
+import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.ui.Model;
 
@@ -48,13 +49,16 @@ public class UserController {
      *      -H "Content-Type: application/json" \
      *      -d '{"orderId":"123","productName":"Laptop"}'
      */
-    @PostMapping(value = "event")
+    @PostMapping(value = "/event",
+            consumes = MediaType.APPLICATION_JSON_VALUE)
     public String Event(@RequestBody Order order){
-        System.out.println("Received order:" + order.getOrderName());
+        System.out.println("Raw JSON: " + order.toString());
+//        System.out.println("Received order:" + order.getOrderName());
         // 发送消息到 Kafka（bindingName 与配置文件中的 output 一致）
         boolean send = streamBridge.send("order-out-0", order);
         if (send) {
             return "User sent: " + order.getOrderId();
+//            return "sucessful";
         }else {
             return "Failed to send order";
         }

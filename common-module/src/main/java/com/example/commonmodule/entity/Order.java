@@ -8,7 +8,10 @@ public class Order {
 
     public Order() {}
 
-    public Order(String orderId, String orderName){}
+    public Order(String orderId, String orderName){
+        this.orderId = orderId;
+        this.orderName = orderName;
+    }
 
     public String getOrderId() {
         return orderId;
