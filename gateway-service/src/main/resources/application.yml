@@ -28,11 +28,25 @@ spring:
       server:
         webflux:
           routes:
+            - id: marketing-service
+              uri: lb://marketing-service
+              predicates:
+                Path=/marketing/**
+
+            - id: user-service
+              uri: lb://user-service
+              predicates:
+                Path=/user/**
+
             - id: order-service  #路由id，无要求，必须唯一，最好配合service名
               uri: lb://order-service  #服务名称
               predicates: #
                 - Path=/order/**  #路经配置
-
+app:
+  gateway:
+    white-list:
+      - /user/event
+      - /user/test
 
 
 #Gateway webmvc配置
